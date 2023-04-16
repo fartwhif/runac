@@ -38,7 +38,10 @@ namespace RunAC
                 try
                 {
                     string arguments = $"-a {config.User} -v {config.Pass} -h {config.Server}";
-                    StartProc(config.AcclientPath, arguments, config.Inject);
+                    if (StartProc(config.AcclientPath, arguments, config.Inject) == -1)
+                    {
+                        MessageBox.Show("Unable to inject decal", "error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 catch (Exception ex)
                 {
